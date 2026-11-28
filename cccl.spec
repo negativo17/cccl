@@ -6,9 +6,9 @@
 Name:           %(echo %real_name | tr '_' '-')
 Epoch:          1
 Version:        13.3.5.0.6
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        CXX Core Compute Libraries
-License:        CUDA Toolkit
+License:        Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND (NCSA OR MIT) AND BSL-1.0 AND BSD-2-Clause AND BSD-3-Clause
 URL:            https://developer.nvidia.com/cuda-toolkit
 ExclusiveArch:  x86_64 aarch64
 
@@ -52,6 +52,9 @@ rm -f %{buildroot}%{_libdir}/cmake/thrust/README.md
 %{_libdir}/cmake/*
 
 %changelog
+* Sat Nov 28 2026 Simone Caronni <negativo17@gmail.com> - 1:13.3.5.0.6-2
+- Fix license.
+
 * Sat Nov 28 2026 Simone Caronni <negativo17@gmail.com> - 1:13.3.5.0.6-1
 - Update to 13.3.5.0.6.
 
