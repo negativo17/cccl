@@ -6,7 +6,7 @@
 Name:           %(echo %real_name | tr '_' '-')
 Epoch:          1
 Version:        13.3.5.0.6
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        CXX Core Compute Libraries
 License:        Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND (NCSA OR MIT) AND BSL-1.0 AND BSD-2-Clause AND BSD-3-Clause
 URL:            https://developer.nvidia.com/cuda-toolkit
@@ -17,6 +17,9 @@ Source1:        https://developer.download.nvidia.com/compute/cuda/redist/%{real
 
 Requires:       cmake-filesystem
 Conflicts:      %{name}-%{major_package_version} < %{?epoch:%{epoch}:}%{version}
+
+Obsoletes:      cuda-cccl-devel < %{?epoch:%{epoch}:}%{version}-%{release}
+Provides:       cuda-cccl-devel = %{?epoch:%{epoch}:}%{version}-%{release}
 
 %description
 CXX Core Compute Libraries.
@@ -52,6 +55,9 @@ rm -f %{buildroot}%{_libdir}/cmake/thrust/README.md
 %{_libdir}/cmake/*
 
 %changelog
+* Fri Dec 11 2026 Simone Caronni <negativo17@gmail.com> - 1:13.3.5.0.6-3
+- Add Obsolete/Provides for cuda-cccl-devel (#3).
+
 * Sat Nov 28 2026 Simone Caronni <negativo17@gmail.com> - 1:13.3.5.0.6-2
 - Fix license.
 
